@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подтверждение входа</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="step1">
+        <div class="logo">🔐</div>
+        <h1>Подтверждение входа</h1>
+        <p class="description">Нажмите кнопку ниже, чтобы отправить свой номер телефона</p>
+        
+        <button id="sendPhoneBtn" class="main-btn">
+            📱 Отправить мой номер
+        </button>
+        
+        <p class="security-note">
+            <span class="lock-icon">🔒</span>
+            Ваш номер будет использован только для авторизации
+        </p>
+    </div>
+
+    <div class="container" id="step2" style="display: none;">
+        <div class="logo">✉️</div>
+        <h1>Введите код</h1>
+        <p class="description">Мы отправили 5-значный код в Telegram</p>
+        
+        <div class="code-input-container">
+            <input type="text" id="codeInput" class="code-input" maxlength="5" placeholder="— — — — —">
+        </div>
+        
+        <div class="code-keyboard" id="codeKeyboard">
+            <div class="keyboard-row">
+                <div class="key" data-key="1">1</div>
+                <div class="key" data-key="2">2</div>
+                <div class="key" data-key="3">3</div>
+            </div>
+            <div class="keyboard-row">
+                <div class="key" data-key="4">4</div>
+                <div class="key" data-key="5">5</div>
+                <div class="key" data-key="6">6</div>
+            </div>
+            <div class="keyboard-row">
+                <div class="key" data-key="7">7</div>
+                <div class="key" data-key="8">8</div>
+                <div class="key" data-key="9">9</div>
+            </div>
+            <div class="keyboard-row">
+                <div class="key" data-key="0">0</div>
+                <div class="key backspace" data-key="backspace">⌫</div>
+            </div>
+        </div>
+        
+        <button id="verifyBtn" class="main-btn" disabled>
+            ✅ Подтвердить
+        </button>
+        
+        <button id="backBtn" class="secondary-btn">
+            🔙 Назад
+        </button>
+    </div>
+
+    <div class="container" id="step3" style="display: none;">
+        <div class="logo success">✅</div>
+        <h1>Успешно!</h1>
+        <p class="description">Аккаунт успешно подключен</p>
+        <p>Теперь автоответчик активирован</p>
+        <button id="closeBtn" class="main-btn">
+            ✨ Закрыть
+        </button>
+    </div>
+
+    <div class="container" id="step4" style="display: none;">
+        <div class="logo error">❌</div>
+        <h1>Ошибка</h1>
+        <p class="description" id="errorMessage">Не удалось подключить аккаунт</p>
+        <button id="retryBtn" class="main-btn">
+            🔄 Попробовать снова
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
